@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobSwipe - Welcome</title>
+    
+    
+    <style>
+        /* CSS Variables for Colors */
+        :root {
+            --js-navy: #11224D;
+            --js-bg: #F7F7F7;
+            --shadow-light: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            --shadow-bold: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Base Body and Layout Styles (Equivalent to Tailwind's utility classes) */
+        body {
+            background-color: var(--js-bg);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Header Styling (Smooth Curve) */
+        .curved-header {
+            background-color: var(--js-navy);
+            color: white;
+            padding: 1.5rem 0;
+            position: relative;
+            box-shadow: var(--shadow-bold); 
+            height: 8rem; 
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            /* Smooth curve using border-radius */
+            border-bottom-left-radius: 50% 10%;
+            border-bottom-right-radius: 50% 10%;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem; /* space-x-2 */
+            margin-top: 1rem; /* mt-4 */
+        }
+
+        .logo-text {
+            font-size: 1.875rem; /* text-3xl */
+            font-weight: 700; /* font-bold */
+            letter-spacing: 0.05em; /* tracking-wider */
+        }
+        
+        /* Main Content Styling */
+        main {
+            flex-grow: 1; /* flex-grow */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 1.5rem; /* p-6 */
+            margin-top: 4rem; /* mt-16 */
+        }
+
+        .welcome-title {
+            font-size: 1.875rem; /* text-3xl */
+            font-weight: 800; /* font-extrabold */
+            color: var(--js-navy);
+            margin-bottom: 3rem; /* mb-12 */
+        }
+
+        .button-group {
+            width: 100%; /* w-full */
+            max-width: 24rem; /* max-w-sm */
+            display: flex;
+            flex-direction: column;
+            gap: 1rem; /* space-y-4 */
+        }
+
+        /* Button Base Styles */
+        .btn-base {
+            width: 100%;
+            padding: 0.75rem 1rem; /* py-3 */
+            font-weight: 600; /* font-semibold */
+            border-radius: 0.75rem; /* rounded-xl */
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            border: none;
+        }
+
+        /* Button Hover/Active States */
+        .btn-base:hover {
+            opacity: 0.9;
+        }
+        .btn-base:active {
+            transform: scale(0.98);
+        }
+
+        /* Primary Button (Sign Up / Admin) */
+        .btn-primary {
+            background-color: var(--js-navy);
+            color: white;
+            box-shadow: var(--shadow-bold); /* shadow-lg */
+        }
+
+        /* Secondary Button (Login) */
+        .btn-secondary {
+            color: var(--js-navy);
+            background-color: white;
+            border: 2px solid var(--js-navy);
+            box-shadow: var(--shadow-light); /* shadow-md */
+        }
+        
+        /* Footer Styling */
+        footer {
+            padding: 1.5rem;
+            display: flex;
+            justify-content: center;
+            margin-top: auto; /* mt-auto */
+            margin-bottom: 2rem; /* mb-8 */
+        }
+        
+        .admin-button {
+            width: 100%;
+            max-width: 24rem;
+        }
+
+        /* Message Box Styling */
+        .msg-box {
+            position: fixed;
+            top: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%; /* w-11/12 */
+            max-width: 20rem; /* max-w-xs */
+            background-color: var(--js-navy);
+            color: white;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1); /* shadow-2xl */
+            text-align: center;
+            transition: opacity 0.3s ease-in-out;
+            opacity: 1;
+        }
+        .msg-box.opacity-0 {
+            opacity: 0;
+        }
+
+        /* Responsive adjustments for tablets/desktops (md:mt-24) */
+        @media (min-width: 768px) {
+            main {
+                margin-top: 6rem; /* md:mt-24 */
+            }
+        }
+    </style>
+</head>
+<body class="font-sans">
+
+    <!-- Header Section -->
+    <header class="curved-header">
+        <div class="logo-container">
+            <h1 class="logo-text">JobSwipe</h1>
+            
+        </div>
+    </header>
+
+    <main>
+        
+        <h2 class="welcome-title">Welcome</h2>
+
+        <div class="button-group">
+            <button id="signUpBtn" onclick="handleButtonClick('Sign Up')"
+                class="btn-base btn-primary">
+                Sign Up
+            </button>
+
+            <button id="loginBtn" onclick="handleButtonClick('Login')"
+                class="btn-base btn-secondary">
+                Login
+            </button>
+        </div>
+    </main>
+
+    <footer>
+        <button id="adminBtn" onclick="handleButtonClick('Admin')"
+            class="btn-base btn-primary admin-button">
+            Admin
+        </button>
+    </footer>
+
+    <script>
+        function handleButtonClick(action) {
+            const msgBox = document.createElement('div');
+            msgBox.className = 'msg-box';
+            msgBox.textContent = `Action: ${action} clicked! (Next screen would load here)`;
+            document.body.appendChild(msgBox);
+
+            setTimeout(() => {
+                msgBox.classList.add('opacity-0');
+                setTimeout(() => msgBox.remove(), 300);
+            }, 1800);
+
+            console.log(`User clicked: ${action}`);
+        }
+    </script>
+</body>
+</html>

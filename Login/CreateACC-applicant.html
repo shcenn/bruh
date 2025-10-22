@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobSwipe - Sign Up</title>
+    
+    
+    <style>
+        /* CSS Variables for Colors */
+        :root {
+            --js-navy: #11224D;
+            --js-bg: #F7F7F7;
+            --shadow-light: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            --shadow-bold: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Base Body and Layout Styles */
+        body {
+            background-color: var(--js-bg);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Header Styling (Smooth Curve) */
+        .curved-header {
+            background-color: var(--js-navy);
+            color: white;
+            padding: 1.5rem 0;
+            position: relative;
+            box-shadow: var(--shadow-bold); 
+            height: 8rem; 
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            /* Smooth curve using border-radius */
+            border-bottom-left-radius: 50% 10%;
+            border-bottom-right-radius: 50% 10%;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem; 
+            margin-top: 1rem; 
+        }
+
+        .logo-text {
+            font-size: 1.875rem; 
+            font-weight: 700; 
+            letter-spacing: 0.05em; 
+        }
+        
+        /* Main Content Styling */
+        main {
+            flex-grow: 1; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 1.5rem; 
+            margin-top: 2rem; 
+        }
+        
+        /* Form Specific Styles */
+        .signup-form {
+            width: 100%;
+            max-width: 24rem; 
+            margin-top: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--js-navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            font-size: 1rem;
+            border: 1px solid #ddd;
+            /* Pill shape */
+            border-radius: 999px; 
+            box-shadow: var(--shadow-light); 
+            transition: border-color 0.2s;
+            outline: none;
+            color: var(--js-navy);
+        }
+
+        .form-input:focus {
+            border-color: var(--js-navy);
+            box-shadow: 0 0 0 3px rgba(17, 34, 77, 0.2);
+        }
+
+        /* Button Base Styles */
+        .btn-base {
+            width: 100%;
+            padding: 0.75rem 1rem; 
+            font-weight: 600; 
+            border-radius: 999px; /* Pill shape */
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            border: none;
+        }
+
+        /* Primary Button (Sign Up) */
+        .btn-primary {
+            background-color: var(--js-navy);
+            color: white;
+            box-shadow: var(--shadow-bold); 
+            margin-top: 2rem;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        /* Responsive adjustments for tablets/desktops */
+        @media (min-width: 768px) {
+            main {
+                margin-top: 4rem; 
+            }
+        }
+    </style>
+</head>
+<body class="font-sans">
+
+    <!-- Header Section -->
+    <header class="curved-header">
+        <div class="logo-container">
+            <h1 class="logo-text">JobSwipe</h1>
+    
+        </div>
+    </header>
+
+    <!-- Main Content/Sign Up Form -->
+    <main>
+        <form class="signup-form">
+            
+            <!-- First Name -->
+            <div class="form-group">
+                <label for="firstName" class="form-label">First Name</label>
+                <input type="text" id="firstName" class="form-input" >
+            </div>
+
+            <!-- Last Name -->
+            <div class="form-group">
+                <label for="lastName" class="form-label">Last Name</label>
+                <input type="text" id="lastName" class="form-input" >
+            </div>
+
+            <!-- Age -->
+            <div class="form-group">
+                <label for="age" class="form-label">Age</label>
+                <input type="number" id="age" class="form-input" >
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" id="email" class="form-input" >
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" id="password" class="form-input" >
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="form-group">
+                <label for="confirmPassword" class="form-label">Confirm Password</label>
+                <input type="password" id="confirmPassword" class="form-input">
+            </div>
+
+            <!-- Sign Up Button -->
+            <button type="submit" class="btn-base btn-primary">
+                Sign Up
+            </button>
+        </form>
+    </main>
+
+</body>
+</html>

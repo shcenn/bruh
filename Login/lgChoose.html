@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobSwipe - Welcome</title>
+    
+   
+    <style>
+        /* CSS Variables for Colors */
+        :root {
+            --js-navy: #11224D;
+            --js-bg: #F7F7F7;
+            --shadow-light: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            --shadow-bold: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Base Body and Layout Styles */
+        body {
+            background-color: var(--js-bg);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Header Styling (Smooth Curve) */
+        .curved-header {
+            background-color: var(--js-navy);
+            color: white;
+            padding: 1.5rem 0;
+            position: relative;
+            box-shadow: var(--shadow-bold); 
+            height: 8rem; 
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            /* Smooth curve using border-radius */
+            border-bottom-left-radius: 50% 10%;
+            border-bottom-right-radius: 50% 10%;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem; 
+            margin-top: 1rem; 
+        }
+
+        .logo-text {
+            font-size: 1.875rem; 
+            font-weight: 700; 
+            letter-spacing: 0.05em; 
+        }
+        
+        /* Main Content Styling */
+        main {
+            flex-grow: 1; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 1.5rem; 
+            /* Adjust margin to center content visually */
+            margin-top: 6rem; 
+        }
+
+        .welcome-title {
+            font-size: 1.875rem; 
+            font-weight: 800; 
+            color: var(--js-navy);
+            margin-bottom: 3rem; 
+        }
+
+        .button-group {
+            width: 100%; 
+            max-width: 24rem; 
+            display: flex;
+            flex-direction: column;
+            gap: 1rem; 
+            align-items: center;
+        }
+
+        /* Button Base Styles */
+        .btn-base {
+            width: 100%;
+            padding: 0.75rem 1rem; 
+            font-weight: 600; 
+            border-radius: 0.75rem; /* Rounded corners */
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            border: none;
+        }
+
+        /* Button Hover/Active States */
+        .btn-base:hover {
+            opacity: 0.9;
+        }
+        .btn-base:active {
+            transform: scale(0.98);
+        }
+
+        /* Primary Button (Sign Up / Admin) */
+        .btn-primary {
+            background-color: var(--js-navy);
+            color: white;
+            box-shadow: var(--shadow-bold); 
+            border-radius: 999px; /* Pill shape for primary buttons */
+            max-width: 14rem; 
+        }
+
+        /* Secondary Button (Login) */
+        .btn-secondary {
+            color: var(--js-navy);
+            background-color: white;
+            border: 2px solid var(--js-navy);
+            box-shadow: var(--shadow-light); 
+            border-radius: 999px; /* Pill shape for secondary buttons */
+            max-width: 14rem;
+        }
+        
+        /* Footer Styling for Admin Button */
+        footer {
+            padding: 1.5rem;
+            display: flex;
+            justify-content: center;
+            margin-top: auto; 
+            margin-bottom: 2rem; 
+        }
+        
+        .admin-button {
+            width: 100%;
+            max-width: 14rem;
+            border-radius: 999px; /* Ensure pill shape for admin button */
+        }
+
+
+        /* Responsive adjustments for tablets/desktops */
+        @media (min-width: 768px) {
+            main {
+                margin-top: 6rem; 
+            }
+        }
+    </style>
+</head>
+<body class="font-sans">
+
+    <!-- Header Section -->
+    <header class="curved-header">
+        <div class="logo-container">
+            <h1 class="logo-text">JobSwipe</h1>
+           
+        </div>
+    </header>
+
+    <!-- Main Content/Welcome Section -->
+    <main>
+        
+        <h2 class="welcome-title">Welcome</h2>
+
+        <div class="button-group">
+            <!-- Sign Up Button (Primary) -->
+            <button id="signUpBtn"
+                class="btn-base btn-primary">
+                Sign Up
+            </button>
+
+            <!-- Login Button (Secondary) -->
+            <button id="loginBtn"
+                class="btn-base btn-secondary">
+                Login
+            </button>
+        </div>
+    </main>
+
+    <!-- Admin Button (Fixed at Bottom) -->
+    <footer>
+        <button id="adminBtn"
+            class="btn-base btn-primary admin-button">
+            Admin
+        </button>
+    </footer>
+
+</body>
+</html>

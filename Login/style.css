@@ -1,0 +1,233 @@
+:root {
+    --js-navy: #11224D;
+    --js-bg: #F7F7F7;
+    --shadow-light: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+    --shadow-bold: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+}
+
+
+body {
+    background-color: var(--js-bg);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.curved-header {
+    background-color: var(--js-navy);
+    color: white;
+    padding: 1.5rem 0;
+    position: relative;
+    box-shadow: var(--shadow-bold); 
+    height: 8rem; 
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    border-bottom-left-radius: 50% 10%;
+    border-bottom-right-radius: 50% 10%;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem; 
+    margin-top: 1rem; 
+}
+
+.logo-text {
+    font-size: 1.875rem; 
+    font-weight: 700; 
+    letter-spacing: 0.05em; 
+}
+
+main {
+    flex-grow: 1; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 1.5rem; 
+}
+
+/* Specific Main margins based on page content (Choice Pages vs Form Pages) */
+main:has(.login-form), main:has(.signup-form) {
+    margin-top: 2rem; 
+}
+main:has(.welcome-title) {
+    /* Set higher margin for pages without form fields */
+    margin-top: 6rem;
+}
+
+
+/* --- Form & Input Styles (Login/Signup) --- */
+
+.login-form, .signup-form {
+    width: 100%;
+    max-width: 24rem; 
+}
+
+.login-form {
+    margin-top: 4rem; /* Specific to LoginPage.html */
+}
+
+.signup-form {
+    margin-top: 2rem; /* Specific to CreateACC-*.html */
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-label {
+    display: block;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--js-navy);
+    margin-bottom: 0.5rem;
+}
+
+.form-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    border: 1px solid #ddd;
+    /* Pill shape for form inputs */
+    border-radius: 999px; 
+    box-shadow: var(--shadow-light); 
+    transition: border-color 0.2s;
+    outline: none;
+    color: var(--js-navy);
+}
+
+.form-input:focus {
+    border-color: var(--js-navy);
+    box-shadow: 0 0 0 3px rgba(17, 34, 77, 0.2);
+}
+
+/* --- Button Base Styles --- */
+
+.btn-base {
+    width: 100%;
+    padding: 0.75rem 1rem; 
+    font-weight: 600; 
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    border: none;
+}
+
+.btn-base:hover {
+    opacity: 0.9;
+}
+.btn-base:active {
+    transform: scale(0.98);
+}
+
+/* --- Primary (Navy Filled) Button --- */
+.btn-primary {
+    background-color: var(--js-navy);
+    color: white;
+    box-shadow: var(--shadow-bold); 
+    /* Pill shape for form buttons and default choice page buttons (Login.html) */
+    border-radius: 999px;
+}
+
+/* Specific primary button margins for forms */
+.login-form .btn-primary, .signup-form .btn-primary {
+    margin-top: 2rem;
+}
+
+
+/* --- Secondary (Navy Bordered) Button --- */
+.btn-secondary {
+    color: var(--js-navy);
+    background-color: white;
+    border: 2px solid var(--js-navy);
+    box-shadow: var(--shadow-light); 
+    /* Pill shape for Login.html choice page */
+    border-radius: 999px;
+}
+
+/* --- Choice Page Components (lgChoose.html, Login.html) --- */
+
+.welcome-title {
+    font-size: 1.875rem; 
+    font-weight: 800; 
+    color: var(--js-navy);
+    margin-bottom: 3rem; 
+}
+
+.button-group {
+    width: 100%; 
+    max-width: 24rem; 
+    display: flex;
+    flex-direction: column;
+    gap: 1rem; 
+    align-items: center;
+}
+
+/* Buttons in lgChoose.html need a specific max-width and border-radius */
+.lg-choose-btn {
+    max-width: 14rem;
+    /* Rounded corners, but not full pill, to match image_1a6e8e.png */
+    border-radius: 0.75rem; 
+}
+
+/* --- Footer and Admin Button --- */
+footer {
+    padding: 1.5rem;
+    display: flex;
+    justify-content: center;
+    margin-top: auto; 
+    margin-bottom: 2rem; 
+}
+
+/* Admin button in lgChoose.html (14rem) */
+footer:has(.lg-choose-btn) .admin-button {
+    max-width: 14rem;
+    border-radius: 999px; /* This one keeps the pill shape */
+}
+
+/* Admin button in Login.html (24rem) */
+#adminBtn:not(.lg-choose-btn) {
+    max-width: 24rem;
+    border-radius: 999px;
+}
+
+
+/* --- Login.html Message Box Styles --- */
+
+.msg-box {
+    position: fixed;
+    top: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%; 
+    max-width: 20rem; 
+    background-color: var(--js-navy);
+    color: white;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1); 
+    text-align: center;
+    transition: opacity 0.3s ease-in-out;
+    opacity: 1;
+}
+.msg-box.opacity-0 {
+    opacity: 0;
+}
+
+/* --- Responsive Adjustments --- */
+@media (min-width: 768px) {
+    /* Login & Choice pages (LoginPage.html, lgChoose.html, Login.html) */
+    main:has(.login-form), main:has(.welcome-title) {
+        margin-top: 6rem; 
+    }
+    
+    /* Signup pages (CreateACC-*.html) */
+    main:has(.signup-form) {
+        margin-top: 4rem; 
+    }
+}
